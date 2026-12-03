@@ -76,7 +76,7 @@ class FlizPayApiClient
      */
     public function generateWebhookSecret(): string
     {
-        $data = $this->request("GET", "/business/generate-webhook-key");
+        $data = $this->request("POST", "/business/generate-webhook-key");
         $secret = $data["webhookKey"] ?? null;
         if (!is_string($secret) || $secret === "") {
             throw new LocalizedException(

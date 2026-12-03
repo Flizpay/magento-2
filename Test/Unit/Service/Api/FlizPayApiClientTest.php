@@ -74,8 +74,8 @@ class FlizPayApiClientTest extends TestCase
         $httpClient = $this->createMock(Curl::class);
         $httpClient
             ->expects(self::once())
-            ->method("get")
-            ->with("https://api.flizpay.de/business/generate-webhook-key");
+            ->method("post")
+            ->with("https://api.flizpay.de/business/generate-webhook-key", self::anything());
         $httpClient->method("getStatus")->willReturn(200);
         $httpClient->method("getBody")->willReturn("response");
 
